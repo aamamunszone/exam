@@ -129,6 +129,7 @@ ul.rules{padding-left:20px;margin:6px 0}ul.rules li{margin:4px 0}
   <textarea id="qbox" maxlength="500" placeholder="তোমার প্রশ্ন এখানে লেখো…"></textarea>
   <button class="btn" id="qsend">প্রশ্ন পাঠাও 📨</button>
   <div id="qmsg" class="okmsg hide"></div></div>
+<button class="btn again" style="margin-bottom:12px">🔄 আরেকটি পরীক্ষা দাও</button>
  <div class="card thanks"><div class="big">🙏 অনেক ধন্যবাদ!</div>
   <div style="margin-top:4px">পরীক্ষা দেওয়ার জন্য ধন্যবাদ। নিয়মিত চর্চা চালিয়ে যাও, তুমি আরও ভালো করবে ইনশাআল্লাহ।</div>
   <div class="foot" style="margin:12px 0 0">Founder and CEO: <b>Abdullah Al Mamun</b><br>© ২০২৬ LEARNIVERSE - Let's Be Free Thinkers</div></div>
@@ -395,6 +396,11 @@ $("qsend").onclick=()=>{
   .catch(()=>{m.textContent="ইন্টারনেট সমস্যা, একটু পরে আবার চেষ্টা করো।";m.classList.remove("hide");$("qsend").disabled=false});
 };
 /* পেজ রিফ্রেশ হলে আগের অবস্থায় ফেরা */
+document.querySelectorAll(".again").forEach(b=>b.onclick=()=>{
+ if(S&&!S.sent&&!confirm("তোমার ফলাফল এখনো জমা হয়নি। তবুও নতুন পরীক্ষা শুরু করবে?"))return;
+ localStorage.removeItem(KEY);
+ location.reload();
+});
 if(S&&BANK[S.subject]){loadBank(S.subject);if(S.done)result(),send();else if(left()<=0)finish();else begin()}
 else if(S){localStorage.removeItem(KEY);S=null}
 </script></body></html>
